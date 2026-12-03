@@ -15,18 +15,16 @@ export function Navbar() {
   const pathname = usePathname()
 
   const isActive = (href: string) => {
-    return pathname === href ? " text-primary" : "text-muted-foreground hover:text-foreground"
-  }
-
-  const handleRegister = () => {
-    router.push("/register")
+    return pathname === href
+      ? " text-primary"
+      : "text-muted-foreground hover:text-foreground"
   }
 
   return (
-    <nav className=" border-b border-border bg-background/95 backdrop-blur-md sticky top-0 z-50">
+    <nav className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur-md">
       <div className="container mx-auto flex items-center justify-between px-4 md:px-0">
         {/* Logo */}
-       <Link href="/">
+        <Link href="/">
           <Image
             src={GearRentLogo}
             alt="GearRent Logo"
@@ -38,7 +36,7 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden items-center gap-8 md:flex">
           <Link
             href="/"
             className={`text-[16px] font-medium transition-colors ${isActive("/")}`}
@@ -54,67 +52,68 @@ export function Navbar() {
         </div>
 
         {/* Desktop Actions */}
-        <div className="hidden md:flex items-center gap-4">
-          <Link href="/login" className="text-[16px] font-medium text-muted-foreground hover:text-foreground">
-            Login
-          </Link>
-          <Button
-            onClick={handleRegister}
-            variant="default"
-            className="bg-green-600 text-white hover:bg-green-700 border-transparent px-5 py-5 text-[16px] font-medium cursor-pointer"
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href="/login"
+            className="text-[16px] font-medium text-muted-foreground hover:text-foreground"
           >
-            Register
-          </Button>
+            Sign In
+          </Link>
+          <Link href="/register">
+            <Button className="cursor-pointer border-transparent bg-green-600 px-5 py-5 text-[16px] font-medium text-white hover:bg-green-700">
+              Sign Up
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Menu Toggle */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-foreground"
+          className="p-2 text-foreground md:hidden"
           aria-label="Open menu"
         >
-          {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`
-          md:hidden
-          transition-all duration-300 ease-in-out
-          ${isOpen ? "max-h-[400px] opacity-100 mt-0" : "max-h-0 opacity-0 mt-0 overflow-hidden"}
-        `}
+        className={`transition-all duration-300 ease-in-out md:hidden ${isOpen ? "mt-0 max-h-[400px] opacity-100" : "mt-0 max-h-0 overflow-hidden opacity-0"} `}
       >
-        <div className="border-t border-border bg-background p-6 space-y-4">
+        <div className="space-y-4 border-t border-border bg-background p-6">
           <Link
             href="/"
             onClick={() => setIsOpen(false)}
-            className={`block text-sm font-medium py-2 transition-colors ${isActive("/")}`}
+            className={`block py-2 text-sm font-medium transition-colors ${isActive("/")}`}
           >
             Home
           </Link>
           <Link
             href="/equipment"
             onClick={() => setIsOpen(false)}
-            className={`block text-sm font-medium py-2 transition-colors ${isActive("/equipment")}`}
+            className={`block py-2 text-sm font-medium transition-colors ${isActive("/equipment")}`}
           >
             All Equipment
           </Link>
-          <div className="pt-4 border-t border-border">
+          <div className="border-t border-border pt-4">
             <Link
               href="/login"
               onClick={() => setIsOpen(false)}
-              className="block text-sm font-medium py-2 text-muted-foreground hover:text-foreground"
+              className="block py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
             >
               Login
             </Link>
-            <Button
-              onClick={() => { setIsOpen(false); handleRegister() }}
-              variant="default"
-              className="w-full bg-green-600 text-white hover:bg-green-700 border-transparent py-2 text-sm font-medium"
-            >
-              Register
-            </Button>
+            <Link href="/register">
+              <Button
+                onClick={() => {
+                  setIsOpen(false)
+                }}
+                variant="default"
+                className="w-full border-transparent bg-green-600 py-2 text-sm font-medium text-white hover:bg-green-700"
+              >
+                Register
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

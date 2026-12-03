@@ -2,7 +2,7 @@ import { Inter } from "next/font/google"
 
 import "./globals.css"
 import { Navbar } from "@/components/navbar"
-import { ThemeProvider } from "@/components/theme-provider"
+// import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "@/lib/utils";
 
 const inter = Inter({ subsets: ['latin'] })
@@ -20,7 +20,7 @@ export default function RootLayout({
     >
       <body>
         <Navbar />
-        <ThemeProvider>{children}</ThemeProvider>
+        <main>{children}</main>
       </body>
     </html>
   )
