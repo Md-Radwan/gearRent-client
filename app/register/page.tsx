@@ -44,7 +44,7 @@ export default function RegisterPage() {
       })
       if (error) throw new Error(error.message)
       toast.success("Account created")
-      window.location.assign("/dashboard")
+      window.location.assign("/dashboard") // redirect to equipment page after successful registration
     } catch (err) {
       setLoading(false)
       toast.error((err as Error).message || "Sign up failed")
@@ -253,7 +253,7 @@ export default function RegisterPage() {
                 Have an account?{" "}
                 <Link
                   className="font-semibold text-emerald-700"
-                  href="/sign-in"
+                  href="/login"
                 >
                   Sign in
                 </Link>

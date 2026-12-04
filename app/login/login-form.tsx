@@ -1,5 +1,3 @@
-// email/password ও Google login
-
 "use client"
 
 import { GoogleButton } from "@/components/google-button"
@@ -11,7 +9,6 @@ import { toast } from "sonner"
 
 export function LogInForm() {
     const redirect = useSearchParams().get("redirect")
-    // startsWith("//") বাদ: নাহলে কেউ link দিয়ে অন্য site-এ পাঠাতে পারত
     // শুধু নিজের site-এর path-এ ফেরত পাঠাই (অন্য site-এ নয়)
     const callbackURL = redirect?.startsWith("/") && !redirect.startsWith("//") ? redirect : "/dashboard"
     const [loading, setLoading] = useState(false)
@@ -35,7 +32,8 @@ export function LogInForm() {
 
     return (
         <div className="container-page max-w-md py-12">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <form onSubmit={handleSubmit} className="card flex flex-col gap-4 p-6">
+                <h1 className="h-title">Sign In</h1>
                 <label><span className="label">Email</span><input className="input" type="email" name="email" required /></label>
                 <label><span className="label">Password</span><input className="input" type="password" name="password" required /></label>
                 <button className="btn-primary" disabled={loading}>{loading ? "Signing in..." : "Sign In"}</button>
