@@ -42,7 +42,7 @@ export function HeroSection() {
 
             {/* Button */}
             <Link
-              href="/equipment"
+              href="/equipments"
               className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-700 px-7 py-3.5 text-sm font-semibold text-white shadow-md hover:bg-green-800 transition-colors"
             >
               Explore Equipment

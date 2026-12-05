@@ -1,5 +1,5 @@
 // Starter-এর dummy data। পরে একটা একটা করে আসল API দিয়ে বদলানো হবে।
-import type { AdminStats, Booking, CurrentUser, Payment, Role, Turf, User } from "@/lib/types"
+import type { AdminStats, Booking, CurrentUser, Payment, Role, Equipment, User } from "@/lib/types"
 
 export const demoUser = (role: Role): CurrentUser => ({
     id: role,
@@ -10,13 +10,13 @@ export const demoUser = (role: Role): CurrentUser => ({
 
 const image = (id: string) => `https://images.unsplash.com/${id}?w=900&q=70`
 
-const turf = (id: string, name: string, sport: string, area: string, pricePerSlot: number, photo: string, status: Turf["status"] = "approved"): Turf => ({
+const turf = (id: string, name: string, sport: string, area: string, pricePerSlot: number, photo: string, status: Equipment["status"] = "approved"): Equipment => ({
     _id: id, name, sport, area, pricePerSlot, status, image: image(photo),
     description: `${name} is a well maintained ${sport.toLowerCase()} ground in ${area}.`,
     ownerId: "owner", ownerName: "Rahim Owner", isActive: true, createdAt: "2026-11-01T10:00:00Z",
 })
 
-export const turfs: Turf[] = [
+export const turfs: Equipment[] = [
     turf("1", "Kick Off Arena", "Football", "Mirpur, Dhaka", 25, "photo-1529900748604-07564a03e7a6"),
     turf("2", "Green Field Turf", "Football", "Uttara, Dhaka", 30, "photo-1575361204480-aadea25e6e68"),
     turf("3", "Boundary Box", "Cricket", "Dhanmondi, Dhaka", 22, "photo-1531415074968-036ba1b575da"),

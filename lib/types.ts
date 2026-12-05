@@ -23,7 +23,7 @@ export type User = {
     createdAt: string
 }
 
-export type Turf = {
+export type Equipment = {
     _id: string
     name: string
     sport: string
@@ -38,9 +38,9 @@ export type Turf = {
     createdAt: string
 }
 
-export type TurfInput = Pick<Turf, "name" | "sport" | "area" | "description" | "image" | "pricePerSlot">
+export type EquipmentInput = Pick<Equipment, "name" | "sport" | "area" | "description" | "image" | "pricePerSlot">
 
-export type TurfList = { items: Turf[]; total: number; page: number; totalPages: number }
+export type EquipmentList = { items: Equipment[]; total: number; page: number; totalPages: number }
 
 export type Booking = {
     _id: string

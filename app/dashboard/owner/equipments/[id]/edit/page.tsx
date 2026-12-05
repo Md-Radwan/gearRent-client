@@ -1,15 +1,15 @@
-import { TurfForm } from "@/components/turf-form"
+import { EquipmentForm } from "@/components/equipment-form"
 import { PageTitle } from "@/components/ui"
-import { getMyTurf } from "@/lib/api/turfs"
+import { getMyEquipment } from "@/lib/api/equipments"
 
 export default async function EditEquipmentPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
-    const turf = await getMyTurf(id)
+    const equipment = await getMyEquipment(id)
 
     return (
         <>
             <PageTitle title="Edit Equipment" />
-            <TurfForm turf={turf} />
+            <EquipmentForm equipment={equipment} />
         </>
     )
 }

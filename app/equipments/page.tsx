@@ -1,25 +1,25 @@
-import { TurfCard } from "@/components/turf-card"
+import { EquipmentCard } from "@/components/equipment-card"
 import { EmptyState, PageTitle } from "@/components/ui"
-import { getTurfs } from "@/lib/api/turfs"
+import { getEquipments } from "@/lib/api/equipments"
 import { SPORTS } from "@/lib/types"
 import Link from "next/link"
 
 type Params = { search?: string; sport?: string; sort?: string; page?: string }
 
-export default async function equipmentPage({ searchParams }: { searchParams: Promise<Params> }) {
+export default async function EquipmentPage({ searchParams }: { searchParams: Promise<Params> }) {
     const params = await searchParams
     const query = new URLSearchParams(params as Record<string, string>)
-    const { items, total, page, totalPages } = await getTurfs(query.toString())
+    const { items, total, page, totalPages } = await getEquipments(query.toString())
 
     const pageHref = (p: number) => {
         const next = new URLSearchParams(query)
         next.set("page", String(p))
-        return `/turfs?${next}`
+        return `/equipments?${next}`
     }
 
     return (
         <div className="container-page py-8">
-            <PageTitle title={`Browse Turfs (${total})`} />
+            <PageTitle title={`Browse Equipments (${total})`} />
 
             {/* সাধারণ GET form: filter URL-এ থাকে, তাই reload করলেও হারায় না */}
             <form className="card mb-6 grid gap-3 p-4 sm:grid-cols-4" key={query.toString()}>
@@ -38,11 +38,11 @@ export default async function equipmentPage({ searchParams }: { searchParams: Pr
 
             {items.length ? (
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    {items.map((turf) => <TurfCard key={turf._id} turf={turf} />)}
+                    {items.map((equipment) => <EquipmentCard key={equipment._id} equipment={equipment} />)}
                 </div>
             ) : (
-                <EmptyState message="No turfs match your search.">
-                    <Link href="/turfs" className="btn-outline">Clear filters</Link>
+                <EmptyState message="No equipments match your search.">
+                    <Link href="/equipments" className="btn-outline">Clear filters</Link>
                 </EmptyState>
             )}
 

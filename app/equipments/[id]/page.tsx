@@ -1,9 +1,9 @@
-import { getTurf } from "@/lib/api/turfs"
+import { getEquipment } from "@/lib/api/equipments"
 import { BookingForm } from "./booking-form"
 
 export default async function TurfDetailsPage({ params }: { params: Promise<{ id: string }> }) {
     const { id } = await params
-    const turf = await getTurf(id) // না থাকলে 404 page
+    const turf = await getEquipment(id) // না থাকলে 404 page
 
     return (
         <div className="container-page grid gap-8 py-8 lg:grid-cols-[1.5fr_1fr]">
