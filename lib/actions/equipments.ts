@@ -3,17 +3,23 @@
 import type { EquipmentInput } from "@/lib/types"
 import { protectedMutation } from "../core/server"
 
-const demo = async () => ({ message: "Demo only — not saved", url: undefined as string | undefined, insertedId: undefined as string | undefined })
-
-// export const createEquipment = async (_data: EquipmentInput) => demo()
-export const updateEquipment = async (_id: string, _data: EquipmentInput) => demo()
-export const setEquipmentActive = async (_id: string, _isActive: boolean) => demo()
-export const deleteEquipment = async (_id: string) => demo()
-
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:4000";
 
-
-export const createEquipments = async (input: EquipmentInput) => {
-    const res = await protectedMutation(`${BASE_URL}/equipment`, "POST", input);
-    return res.json()
+// যে response-এ message থাকে সেটাই error — form ও ActionButton দুটোই এটাই দেখে
+const asResult = async (res: Response) => {
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok && !data.message) data.message = `Request failed (status ${res.status})`
+    return data as { message?: string; url?: string; insertedId?: string }
 }
+
+export const createEquipments = async (input: EquipmentInput) =>
+    asResult(await protectedMutation(`${BASE_URL}/equipment`, "POST", input))
+
+export const updateEquipment = async (id: string, data: EquipmentInput) =>
+    asResult(await protectedMutation(`${BASE_URL}/equipment/${id}`, "PATCH", data))
+
+export const setEquipmentActive = async (id: string, isActive: boolean) =>
+    asResult(await protectedMutation(`${BASE_URL}/equipment/${id}/active`, "PATCH", { isActive }))
+
+export const deleteEquipment = async (id: string) =>
+    asResult(await protectedMutation(`${BASE_URL}/equipment/${id}`, "DELETE"))

@@ -10,7 +10,7 @@ const demo = async () => ({ message: "Demo only — not saved", url: undefined a
 export const setUserRole = async (_id: string, _role: Role) => demo()
 export const setUserBlocked = async (_id: string, _isBlocked: boolean) => demo()
 export const removeTurf = async (_id: string) => demo()
-export const setTurfStatus = async (id, status: "pending" | "approved" | "rejected") => {
+export const setTurfStatus = async (id: string, status: "pending" | "approved" | "rejected") => {
     const res = await protectedMutation(`${BASE_URL}/admin/equipments/${id}/status`, "PATCH", { status });
     return res.json()
 }

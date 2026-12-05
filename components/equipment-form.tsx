@@ -2,26 +2,11 @@
 
 // Add এবং Edit — দুটোতেই একই form
 import { createEquipments, updateEquipment } from "@/lib/actions/equipments"
-import { protectedMutation } from "@/lib/core/server"
 import { uploadImage } from "@/lib/imgbb"
-import { EquipmentInput, SPORTS, type Equipment } from "@/lib/types"
+import { CATEGORIES, RENTAL_TYPES, type Equipment, type EquipmentInput } from "@/lib/types"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { toast } from "sonner"
-
-// export const createEquipments = async (input) => {
-//   const res = await fetch("http://localhost:4000/equipment", {
-//     method: "POST",
-//     headers: {
-//       "Content-Type": "application/json",
-//     },
-//     body: JSON.stringify(input),
-//   })
-//   return res.json()
-// }
-
-
-
 
 export function EquipmentForm({ equipment }: { equipment?: Equipment }) {
   const [loading, setLoading] = useState(false)
@@ -36,19 +21,29 @@ export function EquipmentForm({ equipment }: { equipment?: Equipment }) {
       // নতুন ছবি দিলে upload, না দিলে আগেরটাই
       const file = data.get("photo") as File
       const image = file.size ? await uploadImage(file) : equipment?.image || ""
-      const input = {
-        name: String(data.get("name")),
-        sport: String(data.get("sport")),
-        area: String(data.get("area")),
-        description: String(data.get("description")),
-        pricePerSlot: Number(data.get("pricePerSlot")),
+      if (!image) throw new Error("Equipment image is required")
+
+      const input: EquipmentInput = {
+        name: String(data.get("name")).trim(),
+        category: String(data.get("category")),
+        rentalPrice: Number(data.get("rentalPrice")),
+        rentalType: String(data.get("rentalType")),
+        location: String(data.get("location")).trim(),
+        isActive: data.get("isActive") === "available",
+        description: String(data.get("description")).trim(),
         image,
       }
+
+      if (!input.name) throw new Error("Equipment name is required")
+      if (!input.location) throw new Error("Location is required")
+      if (!Number.isFinite(input.rentalPrice) || input.rentalPrice <= 0)
+        throw new Error("Rental price must be greater than 0")
+
       const result = equipment
         ? await updateEquipment(equipment._id, input)
         : await createEquipments(input)
-      console.log("create equipment", result)
       if (result.message) throw new Error(result.message)
+
       toast.success(
         equipment
           ? "Equipment updated. Waiting for approval again."
@@ -57,8 +52,9 @@ export function EquipmentForm({ equipment }: { equipment?: Equipment }) {
       router.push("/dashboard/owner/equipments")
       router.refresh()
     } catch (err) {
-      setLoading(false)
       toast.error((err as Error).message)
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -67,57 +63,10 @@ export function EquipmentForm({ equipment }: { equipment?: Equipment }) {
       onSubmit={handleSubmit}
       className="card grid max-w-2xl gap-4 p-6 sm:grid-cols-2"
     >
-      <label>
-        <span className="label">Equipment name</span>
-        <input
-          className="input"
-          name="name"
-          defaultValue={equipment?.name}
-          required
-        />
-      </label>
-      <label>
-        <span className="label">Sport</span>
-        <select className="input" name="sport" defaultValue={equipment?.sport}>
-          {SPORTS.map((s) => (
-            <option key={s}>{s}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        <span className="label">Area</span>
-        <input
-          className="input"
-          name="area"
-          defaultValue={equipment?.area}
-          required
-        />
-      </label>
-      <label>
-        <span className="label">Price per slot (USD)</span>
-        <input
-          className="input"
-          type="number"
-          min="1"
-          step="0.01"
-          name="pricePerSlot"
-          defaultValue={equipment?.pricePerSlot}
-          required
-        />
-      </label>
-      <label className="sm:col-span-2">
-        <span className="label">Description</span>
-        <textarea
-          className="input"
-          name="description"
-          rows={4}
-          defaultValue={equipment?.description}
-          required
-        />
-      </label>
+      {/* Equipment Image */}
       <label className="sm:col-span-2">
         <span className="label">
-          Photo {equipment ? "(leave empty to keep current)" : ""}
+          Equipment Image {equipment ? "(leave empty to keep current)" : ""}
         </span>
         <input
           className="input"
@@ -127,6 +76,91 @@ export function EquipmentForm({ equipment }: { equipment?: Equipment }) {
           required={!equipment}
         />
       </label>
+
+      {/* Equipment Name */}
+      <label>
+        <span className="label">Equipment Name</span>
+        <input
+          className="input"
+          name="name"
+          defaultValue={equipment?.name}
+          placeholder="e.g. Caterpillar 320 Excavator"
+          required
+        />
+      </label>
+
+      {/* Category */}
+      <label>
+        <span className="label">Category</span>
+        <select className="input" name="category" defaultValue={equipment?.category || CATEGORIES[0]}>
+          {CATEGORIES.map((c) => (
+            <option key={c}>{c}</option>
+          ))}
+        </select>
+      </label>
+
+      {/* Rental Price */}
+      <label>
+        <span className="label">Rental Price (USD)</span>
+        <input
+          className="input"
+          type="number"
+          min="1"
+          step="0.01"
+          name="rentalPrice"
+          defaultValue={equipment?.rentalPrice}
+          required
+        />
+      </label>
+
+      {/* Rental Type */}
+      <label>
+        <span className="label">Rental Type</span>
+        <select className="input" name="rentalType" defaultValue={equipment?.rentalType || RENTAL_TYPES[1]}>
+          {RENTAL_TYPES.map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </label>
+
+      {/* Location */}
+      <label>
+        <span className="label">Location</span>
+        <input
+          className="input"
+          name="location"
+          defaultValue={equipment?.location}
+          placeholder="e.g. Gazipur, Dhaka"
+          required
+        />
+      </label>
+
+      {/* Availability Status */}
+      <label>
+        <span className="label">Availability Status</span>
+        <select
+          className="input"
+          name="isActive"
+          defaultValue={(equipment?.isActive ?? true) ? "available" : "unavailable"}
+        >
+          <option value="available">Available</option>
+          <option value="unavailable">Unavailable</option>
+        </select>
+      </label>
+
+      {/* Description */}
+      <label className="sm:col-span-2">
+        <span className="label">Description</span>
+        <textarea
+          className="input"
+          name="description"
+          rows={4}
+          defaultValue={equipment?.description}
+          placeholder="Condition, included attachments, delivery options..."
+          required
+        />
+      </label>
+
       <button className="btn-primary sm:col-span-2" disabled={loading}>
         {loading
           ? "Saving..."

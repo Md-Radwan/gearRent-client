@@ -2,13 +2,14 @@ import { ActionButton } from "@/components/action-button"
 import { Badge, EmptyState, PageTitle, TableCard } from "@/components/ui"
 import { removeTurf, setTurfStatus } from "@/lib/actions/admin"
 import { getAllEquipments } from "@/lib/api/admin"
+import type { Equipment } from "@/lib/types"
 import Link from "next/link"
 
 const FILTERS = ["", "pending", "approved", "rejected"]
 
 export default async function AdminEquipmentsPage({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
     const { status = "" } = await searchParams
-    const equipments = await getAllEquipments(status ? `status=${encodeURIComponent(status)}` : "")
+    const equipments: Equipment[] = await getAllEquipments(status ? `status=${encodeURIComponent(status)}` : "")
 
     return (
         <>
@@ -30,9 +31,9 @@ export default async function AdminEquipmentsPage({ searchParams }: { searchPara
                         <tbody>
                             {equipments.map((e) => (
                                 <tr key={e._id}>
-                                    <td><p className="font-semibold">{e.name}</p><p className="text-xs text-slate-500">{e.category} · {e.brand}</p></td>
+                                    <td><p className="font-semibold">{e.name}</p><p className="text-xs text-slate-500">{e.category} · {e.location}</p></td>
                                     <td>{e.ownerName}</td>
-                                    <td>${e.pricePerDay}</td>
+                                    <td>${e.rentalPrice}<span className="text-xs text-slate-500"> {e.rentalType.toLowerCase()}</span></td>
                                     <td><Badge value={e.status} /></td>
                                     <td>
                                         <div className="flex gap-2">

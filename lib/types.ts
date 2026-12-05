@@ -1,6 +1,22 @@
 export type Role = "customer" | "owner" | "admin"
 
-export const SPORTS = ["Football", "Cricket", "Badminton", "Basketball"]
+// GearRent-এর equipment categories — owner form ও all-equipment filter দুটোতেই এটাই ব্যবহার হয়
+export const CATEGORIES = [
+    "Excavator",
+    "Crane",
+    "Bulldozer",
+    "Generator",
+    "Scaffolding",
+    "Power Tools",
+    "Welding Machine",
+    "Air Compressor",
+    "Water Pump",
+    "Ladder",
+    "Other",
+] as const
+
+// ভাড়া কীভাবে গোনা হয়
+export const RENTAL_TYPES = ["Per Hour", "Per Day", "Per Week", "Per Month"] as const
 export const SLOTS = ["06:00 - 07:30", "08:00 - 09:30", "16:00 - 17:30", "18:00 - 19:30", "20:00 - 21:30"]
 
 export type CurrentUser = {
@@ -26,11 +42,12 @@ export type User = {
 export type Equipment = {
     _id: string
     name: string
-    sport: string
-    area: string
+    category: string
+    location: string
     description: string
     image: string
-    pricePerSlot: number
+    rentalPrice: number
+    rentalType: string
     ownerId: string
     ownerName: string
     status: "pending" | "approved" | "rejected"
@@ -38,7 +55,10 @@ export type Equipment = {
     createdAt: string
 }
 
-export type EquipmentInput = Pick<Equipment, "name" | "sport" | "area" | "description" | "image" | "pricePerSlot">
+export type EquipmentInput = Pick<
+    Equipment,
+    "name" | "category" | "location" | "description" | "image" | "rentalPrice" | "rentalType" | "isActive"
+>
 
 export type EquipmentList = { items: Equipment[]; total: number; page: number; totalPages: number }
 

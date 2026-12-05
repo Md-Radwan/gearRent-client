@@ -22,7 +22,7 @@ export default async function MyEquipmentsPage() {
             <thead>
               <tr>
                 <th>Equipment</th>
-                <th>Sport</th>
+                <th>Category</th>
                 <th>Price</th>
                 <th>Approval</th>
                 <th>Available</th>
@@ -42,8 +42,8 @@ export default async function MyEquipmentsPage() {
                       <span className="font-semibold">{e.name}</span>
                     </div>
                   </td>
-                  <td>{e.sport}</td>
-                  <td>${e.pricePerSlot}</td>
+                  <td>{e.category}</td>
+                  <td>${e.rentalPrice}<span className="text-xs text-slate-500"> {e.rentalType.toLowerCase()}</span></td>
                   <td>
                     <Badge value={e.status} />
                   </td>

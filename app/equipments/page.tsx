@@ -1,10 +1,10 @@
 import { EquipmentCard } from "@/components/equipment-card"
 import { EmptyState, PageTitle } from "@/components/ui"
 import { getEquipments } from "@/lib/api/equipments"
-import { SPORTS } from "@/lib/types"
+import { CATEGORIES } from "@/lib/types"
 import Link from "next/link"
 
-type Params = { search?: string; sport?: string; sort?: string; page?: string }
+type Params = { search?: string; category?: string; sort?: string; page?: string }
 
 export default async function EquipmentPage({ searchParams }: { searchParams: Promise<Params> }) {
     const params = await searchParams
@@ -23,10 +23,10 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
 
             {/* সাধারণ GET form: filter URL-এ থাকে, তাই reload করলেও হারায় না */}
             <form className="card mb-6 grid gap-3 p-4 sm:grid-cols-4" key={query.toString()}>
-                <input className="input" name="search" placeholder="Search name or area" defaultValue={params.search} />
-                <select className="input" name="sport" defaultValue={params.sport || ""}>
-                    <option value="">All sports</option>
-                    {SPORTS.map((s) => <option key={s}>{s}</option>)}
+                <input className="input" name="search" placeholder="Search name or location" defaultValue={params.search} />
+                <select className="input" name="category" defaultValue={params.category || ""}>
+                    <option value="">All categories</option>
+                    {CATEGORIES.map((c) => <option key={c}>{c}</option>)}
                 </select>
                 <select className="input" name="sort" defaultValue={params.sort || "newest"}>
                     <option value="newest">Newest</option>
